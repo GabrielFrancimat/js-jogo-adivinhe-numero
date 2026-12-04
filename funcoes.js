@@ -42,8 +42,6 @@ function checkNumber(yourTry, numRandon) {
     }
 
     if (yourTry === numRandon) {
-      score++;
-
       console.log(`Acertou em ${tries} tentativa(s)!`);
       console.log(`Seu score: ${score}`);
 
@@ -51,9 +49,10 @@ function checkNumber(yourTry, numRandon) {
 
     } else if (yourTry > numRandon) {
       alert("Quase, diminui isso aí homi! Cuida, RAI de novo");
-      
+      score-=20;
     } else {
       alert("Quase, só marrum poquim! Cuida, RAI de novo");
+      score-=20;
     }
 }
 

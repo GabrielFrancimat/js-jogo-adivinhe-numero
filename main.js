@@ -1,7 +1,7 @@
 // let nome = prompt("Digite o seu nome!")?.trim();
 let nome = "";
 let numRandon;
-let score = 0;
+let score = 100;
 let tries = 0;
 
 if (!nome) {
@@ -14,6 +14,7 @@ function jogar() {
 
   while (wantPlay) {
     let gotIt = false;
+    let tip = false;
 
     goodLuck();
 
@@ -32,7 +33,20 @@ function jogar() {
 
       if (tries >= 5) {
         gotIt = confirm(`Suas tentativas acabaram (tries=${tries}).`);
+      } else if (tries == 3) {
+        tip = confirm(`Você acabou de ganhar direito a uma dica, vai querer ?`);
+
+        if (tip) {
+          if (numRandon % 2 == 0) {
+            console.log(`O número sorteado é PAR!!`);
+          } else {
+            console.log(`O número sorteado é ÍMPAR!!`);
+          }
+        }
       }
+      
+
+      if (score <= 0) gotIt = confirm(`Seus pontos acabaram (scores=${score}).`);
 
       gotIt = confirm(`Seu score foi ${score}. Quer jogar novamente?`);
     }
